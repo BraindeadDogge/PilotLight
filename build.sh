@@ -1,9 +1,9 @@
 #!/bin/sh
-# Builds a universal (Apple silicon + Intel) PilotLight.app and dist/PilotLight.zip.
+# Builds a universal (Apple silicon + Intel) build.noindex/PilotLight.app and dist/PilotLight.zip.
 set -e
 cd "$(dirname "$0")"
 VERSION="${1:-0.0.0}"
-APP=PilotLight.app
+APP=build.noindex/PilotLight.app # .noindex: keeps dev builds out of Spotlight
 BIN="$APP/Contents/MacOS/PilotLight"
 
 rm -rf "$APP" dist

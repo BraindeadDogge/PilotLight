@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 T=$(mktemp -d)
+trap 'pkill -f "$T/demo"; rm -rf "$T"' EXIT # never leave a demo app behind, even on error
 D=$PWD
 
 # Light gallery: the app's code without its startup, plus docs/gallery.swift as main.
@@ -48,5 +49,4 @@ while [ -z "$("$T/win" $pid 0)" ]; do sleep 0.3; done
 sleep 1
 screencapture -x -l "$("$T/win" $pid 0)" docs/settings.png
 kill $pid
-rm -rf "$T"
 ls docs/*.png

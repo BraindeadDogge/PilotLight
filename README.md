@@ -56,7 +56,7 @@ Every preset, as the app draws it. Monochrome ones follow the menu bar like buil
 ./build.sh
 ```
 
-This produces a universal `PilotLight.app` and `dist/PilotLight.zip`. It needs the Xcode command line tools. `docs/make_images.sh` regenerates the pictures above with demo commands.
+This produces a universal `build.noindex/PilotLight.app` (kept out of Spotlight) and `dist/PilotLight.zip`. It needs the Xcode command line tools. `docs/make_images.sh` regenerates the pictures above with demo commands.
 
 ## Release
 
