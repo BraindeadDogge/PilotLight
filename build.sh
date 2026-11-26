@@ -7,7 +7,8 @@ APP=PilotLight.app
 BIN="$APP/Contents/MacOS/PilotLight"
 
 rm -rf "$APP" dist
-mkdir -p "$APP/Contents/MacOS" dist
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist
+cp icon/AppIcon.icns "$APP/Contents/Resources/" # regenerate with: swift icon/make_icon.swift && iconutil -c icns icon/AppIcon.iconset -o icon/AppIcon.icns
 for arch in arm64 x86_64; do
     swiftc -O -target "$arch-apple-macos14" PilotLight.swift -o "dist/PilotLight-$arch"
 done
@@ -19,6 +20,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>PilotLight</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleIdentifier</key><string>io.github.braindeaddogge.PilotLight</string>
 <key>CFBundleName</key><string>PilotLight</string>
 <key>CFBundlePackageType</key><string>APPL</string>

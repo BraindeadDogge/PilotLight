@@ -1,3 +1,4 @@
 *.app/
 dist/
 .DS_Store
+icon/AppIcon.iconset/

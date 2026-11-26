@@ -1,10 +1,18 @@
+<p align="center"><img src="icon/AppIcon.png" width="128" alt="PilotLight icon"></p>
+
 # PilotLight
 
 A tiny macOS menu bar app that keeps one command running and shows whether it is alive.
 
 Made for long-lived commands such as an `ssh -L` tunnel, but any command works. The light shows the state. The menu lets you start, restart or stop the command and shows its latest errors.
 
-- **Status light**: pick a preset, any SF Symbol, text, a pill badge, or your own SVG/PNG, with per-state color and opacity.
+<p align="center">
+  <img src="docs/menu-running.png" width="216" alt="Menu while the command runs: lit flame, Running, Restart, Stop">
+  &nbsp;&nbsp;
+  <img src="docs/menu-stopped.png" width="535" alt="Menu after the command stopped: stale flame, Stopped, and the ssh error">
+</p>
+
+- **Status light**: pick a preset, any SF Symbol, text, a pill badge, or your own logo as an SVG or PNG, with per-state color and opacity.
 - **Errors in the menu**: the last lines the command printed before it stopped. The full log is at `~/Library/Logs/PilotLight.log`.
 - **Port check**: for `ssh -L` forwards, the light is on only once the local port accepts connections.
 - **Launch at login**, no Dock icon, and settings stay on your Mac.
@@ -32,13 +40,23 @@ ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L
 
 Open Settings from the menu (⌘,) or by opening the app again while it runs.
 
+<p align="center"><img src="docs/settings.png" width="480" alt="Settings: command, launch at login, and the light with a live preview"></p>
+
+## Lights
+
+Every preset, as the app draws it. Monochrome ones follow the menu bar like built-in icons. Colored ones stand out.
+
+<p align="center"><img src="docs/lights.png" width="640" alt="All light presets on light and dark menu bars, running and stopped"></p>
+
+**Your own logo.** Choose **Image** in Settings and pick one picture for running and one for stopped. The last row above is PilotLight's flame, lit and gone stale. Both files are in [`icon/`](icon) if you want to try them.
+
 ## Build from source
 
 ```bash
 ./build.sh
 ```
 
-This produces a universal `PilotLight.app` and `dist/PilotLight.zip`. It needs the Xcode command line tools.
+This produces a universal `PilotLight.app` and `dist/PilotLight.zip`. It needs the Xcode command line tools. `docs/make_images.sh` regenerates the pictures above with demo commands.
 
 ## Release
 

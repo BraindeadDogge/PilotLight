@@ -347,7 +347,8 @@ let logURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathCompon
 func lastAttemptLines() -> [String] {
     guard let text = try? String(contentsOf: logURL, encoding: .utf8),
           let start = text.range(of: "starting\n", options: .backwards) else { return [] }
-    return text[start.upperBound...].split(separator: "\n").map(String.init).filter { !$0.hasPrefix("---") }
+    // Any newline: ssh ends lines with \r\n, which Swift treats as one Character, not "\n".
+    return text[start.upperBound...].split(whereSeparator: \.isNewline).map(String.init).filter { !$0.hasPrefix("---") }
 }
 
 // MARK: App
