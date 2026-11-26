@@ -4,10 +4,10 @@ import Cocoa
 
 let rowH: CGFloat = 34, top: CGFloat = 46, width: CGFloat = 640
 let base: [String: Any] = [K.size: 12.0, K.onOpacity: 1.0, K.offOpacity: 1.0, K.onColor: "#34C759", K.offColor: "", K.pill: false, K.imageTemplate: false]
-let logo = Preset(name: "Your logo (Image)", values: [
-    K.style: "image", K.onImage: "icon/flame-lit.png", K.offImage: "icon/flame-stale.png", K.imageTemplate: false,
-])
-let rows = presets.flatMap { $0 } + [logo]
+// Outside the app bundle, point the Flame preset at the repo's copies of its images.
+let rows = presets.flatMap { $0 }.map { p in
+    Preset(name: p.name, values: p.values.mapValues { v in (v as? String).map { $0.hasPrefix("flame-") ? "icon/" + $0 : $0 } ?? v })
+}
 
 func text(_ s: String, _ p: NSPoint, size: CGFloat, weight: NSFont.Weight = .regular, color: NSColor = .labelColor) {
     NSAttributedString(string: s, attributes: [.font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color]).draw(at: p)

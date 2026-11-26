@@ -8,7 +8,7 @@ BIN="$APP/Contents/MacOS/PilotLight"
 
 rm -rf "$APP" dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist
-cp icon/AppIcon.icns "$APP/Contents/Resources/" # regenerate with: swift icon/make_icon.swift && iconutil -c icns icon/AppIcon.iconset -o icon/AppIcon.icns
+cp icon/AppIcon.icns icon/flame-lit.png icon/flame-stale.png "$APP/Contents/Resources/" # regenerate with: swift icon/make_icon.swift && iconutil -c icns icon/AppIcon.iconset -o icon/AppIcon.icns
 for arch in arm64 x86_64; do
     swiftc -O -target "$arch-apple-macos14" PilotLight.swift -o "dist/PilotLight-$arch"
 done

@@ -48,7 +48,7 @@ Every preset, as the app draws it. Monochrome ones follow the menu bar like buil
 
 <p align="center"><img src="docs/lights.png" width="640" alt="All light presets on light and dark menu bars, running and stopped"></p>
 
-**Your own logo.** Choose **Image** in Settings and pick one picture for running and one for stopped. The last row above is PilotLight's flame, lit and gone stale. Both files are in [`icon/`](icon) if you want to try them.
+**Your own logo.** The Flame preset is PilotLight's own logo, lit while running and gone stale when stopped. To use yours, for example your company's logo, choose **Image** in Settings and pick one picture for running and one for stopped. SVG and PNG both work.
 
 ## Build from source
 

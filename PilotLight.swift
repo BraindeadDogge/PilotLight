@@ -35,6 +35,9 @@ func txt(_ name: String, _ on: String, _ off: String, pill: Bool, onColor: Strin
 }
 
 let presets: [[Preset]] = [
+    [ // PilotLight's own flame, bundled in the app: lit while running, gone grey when stopped
+        Preset(name: "Flame", values: [K.style: "image", K.onImage: "flame-lit.png", K.offImage: "flame-stale.png", K.imageTemplate: false]),
+    ],
     [
         sym("Dot", "circle.fill", "circle.fill"),
         sym("Dot & Ring", "circle.fill", "circle"),
@@ -108,7 +111,10 @@ func renderLight(_ up: Bool) -> NSImage {
         image = textImage(d.string(forKey: up ? K.onText : K.offText) ?? "", size: size, color: color, pill: d.bool(forKey: K.pill))
     case .image:
         template = d.bool(forKey: K.imageTemplate)
-        if let file = NSImage(contentsOfFile: d.string(forKey: up ? K.onImage : K.offImage) ?? ""), file.size.height > 0 {
+        let path = d.string(forKey: up ? K.onImage : K.offImage) ?? ""
+        // A bare file name (from a preset) means an image bundled in the app.
+        let resolved = FileManager.default.fileExists(atPath: path) ? path : Bundle.main.path(forResource: path, ofType: nil) ?? path
+        if let file = NSImage(contentsOfFile: resolved), file.size.height > 0 {
             let h = size * 1.3
             image = file.copy() as! NSImage
             image.size = NSSize(width: file.size.width * h / file.size.height, height: h)
